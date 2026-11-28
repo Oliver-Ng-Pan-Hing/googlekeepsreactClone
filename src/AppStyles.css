@@ -2,3 +2,12 @@
     height: 100vh;
     background-color: #1a1f26;
 }
+
+/* MEDIA-QUERY */
+/* @media (max-width: 570px) {
+
+  .app {
+    width: 100vw;
+  }
+
+} */

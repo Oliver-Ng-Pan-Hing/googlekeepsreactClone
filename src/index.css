@@ -42,3 +42,9 @@
 .tooltip:hover .tooltip-text {
   visibility: visible;
 }
+
+/* MEDIA-QUERY */
+@media (max-width: 540px) {
+
+
+}

@@ -19,6 +19,7 @@ const Note = (props) => {
 
   const deleteHandler = () => {
     deleteNote(note.id)
+    toggleModal(false)
   }
  
   return (

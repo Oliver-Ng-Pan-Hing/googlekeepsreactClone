@@ -4,7 +4,7 @@ import "./Form.css";
 
 const Form = (props) => {
 
-  const { edit, selectedNote, toggleModal, editNote, darkMode} = props
+  const { edit, selectedNote, toggleModal, editNote, darkMode, deleteNote } = props
   // console.log(props)
   const [title, setTitle] = useState((edit && selectedNote.title) || "");
   const [text, setText] = useState((edit && selectedNote.text) || "");
@@ -46,6 +46,12 @@ const Form = (props) => {
     setIsActiveForm(true);
   };
 
+  const deleteHandler = () => {
+    console.log("deleting")
+    deleteNote(selectedNote.id)
+    toggleModal(false)
+  }  
+
   return (
     <>
       <div className={darkMode ? "form-container active-form form-dark-mode" : "form-container active-form"} onClick={clickHandler}>
@@ -71,7 +77,7 @@ const Form = (props) => {
           />
 
           {isActiveForm ? (
-            <div className={darkMode ? "form-actions form-actions-dark-mode" : "form-actions"}>
+            <div id="active-form-layout" className={darkMode ? "form-actions form-actions-dark-mode" : "form-actions"}>
               <div className="icons">
                 <div className="tooltip">
                   <span className="material-symbols-outlined hover small-icon">
@@ -98,7 +104,7 @@ const Form = (props) => {
                   <span className="tooltip-text">Add Image</span>
                 </div>
                 <div className="tooltip">
-                  <span className="material-symbols-outlined hover small-icon">
+                  <span className="material-symbols-outlined hover small-icon " onClick={deleteHandler}>
                     archive
                   </span>
                   <span className="tooltip-text">Archive</span>

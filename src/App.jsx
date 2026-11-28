@@ -9,22 +9,27 @@ import "./AppStyles.css"
 const NOTES = [];
 
 const App = () => {
-  const [notes, setNotes] = useState(NOTES);
+  const [notes, setNotes] = useState(JSON.parse(localStorage.getItem("notes")) || []);
   const [selectedNote, setSelectedNote] = useState({})
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false)
-  
+  const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("mode-status")) || false)
+  const [bigSidebar, setBigSidebar] = useState(false)
 
   const addNote = (note) => {
     setNotes((prevNotes) => {
-      return [...prevNotes, note];
+      const arrayWithAddedNote = [...prevNotes, note];
+      localStorage.setItem("notes", JSON.stringify(arrayWithAddedNote))
+      return arrayWithAddedNote
     });
   };
  
   const deleteNote = (id) => {
     setNotes((prevNotes) => {
-      return prevNotes.filter((prevNotes) => prevNotes.id !== id);
-    });
+      const arrayAfterDeletedNotes = prevNotes.filter((prevNotes) => { 
+        return prevNotes.id !== id});
+      localStorage.setItem("notes", JSON.stringify(arrayAfterDeletedNotes))
+      return arrayAfterDeletedNotes
+    }); 
   };
 
   const editNote = (editedNote) => {
@@ -37,6 +42,7 @@ const App = () => {
       }
       return note      
     })
+      localStorage.setItem("notes", JSON.stringify(newArray))
       return newArray
     })
     
@@ -45,15 +51,15 @@ const App = () => {
   const toggleModal = () => {
     setIsModalOpen((prevState) => {
       return !prevState;
-    });
+    });    
   };
 
   return (
     <div className={darkMode ? "app-dark-mode" : ""}>
       
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode}/>
-      <Sidebar darkMode={darkMode}/>
-      <Form darkMode={darkMode} addNote={addNote} />
+      <Sidebar bigSidebar={bigSidebar} setBigSidebar={setBigSidebar} darkMode={darkMode}/>
+      <Form deleteNote={deleteNote} darkMode={darkMode} addNote={addNote} />
       <Notes
         darkMode={darkMode}
         notes={notes}
@@ -62,7 +68,7 @@ const App = () => {
         setSelectedNote={setSelectedNote}
       />
       {
-        isModalOpen && <Modal isModalOpen={isModalOpen} selectedNote={selectedNote} toggleModal={toggleModal} editNote={editNote} darkMode={darkMode}/>
+        isModalOpen && <Modal isModalOpen={isModalOpen} selectedNote={selectedNote} toggleModal={toggleModal} editNote={editNote} darkMode={darkMode} deleteNote={deleteNote}/>
       }
       
     </div>

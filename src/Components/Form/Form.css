@@ -26,6 +26,7 @@
 
 .form-dark-mode .material-symbols-outlined{
   color: white;
+  
 }
 .form-dark-mode .hover:hover{
   background-color: #2a2c2e;
@@ -50,7 +51,6 @@
   color: white;
   padding-right: 0.5em;
 }
-
 
 /* dark-MODE */
 
@@ -115,9 +115,45 @@
   border: none;
   cursor: pointer;
   font-size: 1rem;
+  padding-right: 1em;
 }
 
 .small-icon {
   color: black;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 850px) {
+
+  .form-container {
+    width: 70%;
+  }
+ 
+}
+
+@media (max-width: 570px) {
+
+  .form-container {
+    width: 95%;
+  }
+ 
+}
+
+@media (max-width: 400px) {
+  #active-form-layout{
+    flex-direction: column;
+  }
+
+  .form-actions button{
+    display: flex;
+    margin-top: 0.5em;
+    justify-content: flex-end;
+  }
+
+  .small-icon {
+    font-size: 1rem;
+}
+
+
 }

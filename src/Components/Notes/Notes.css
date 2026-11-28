@@ -58,3 +58,16 @@
   left: -20px;
   visibility: visible;
 }
+
+/* MEDIA-QUERY */
+@media (max-width: 570px) {
+
+  .notes {
+    padding: 0 0.25em;
+  }
+
+  .note {
+    width: 100%;
+  }
+
+}

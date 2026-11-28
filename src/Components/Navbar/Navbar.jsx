@@ -6,7 +6,14 @@ const Navbar = (props) => {
 
     const toggleDarkModeHandler = () => {
       setDarkMode(!darkMode)
+      localStorage.setItem("mode-status", JSON.stringify(!darkMode))
     }
+
+    // const searchIconHandler = () => {
+    //   if(className="style is display none"){
+    //     console.log("testing")
+    //   }
+    // }
 
     return (
     <nav className={darkMode ? "dark-mode" : ""}>
@@ -30,7 +37,9 @@ const Navbar = (props) => {
     {/* 2nd nav part */}
       <div className="search-area-container">
 
-        <div className="search-area">
+        <div className="search-area" 
+        // onClick={searchIconHandler}
+        >
           <div className="tooltip">
             <span className="material-symbols-outlined search-icon hover">search</span>
             <span className="tooltip-text">Search</span>
@@ -72,6 +81,56 @@ const Navbar = (props) => {
           <span className="tooltip-text">Accounts</span>
         </div>
       </div>
+
+      {/* repeat */}
+
+        <div className="repeated-nav">
+          <div className="search-area-container2">
+
+            <div className="search-area">
+              <div className="tooltip">
+                <span className="material-symbols-outlined search-icon hover">search</span>
+                <span className="tooltip-text">Search</span>
+              </div>
+              <input type="text" placeholder="Search" />
+            </div>
+
+            <div className="tooltip" onClick={toggleDarkModeHandler}>
+                <span className="material-symbols-outlined hover" id="toggle-icon">toggle_on</span>
+                <span className="tooltip-text">Toggle Mode</span>
+            </div>
+
+          </div>
+
+          {/* 3rd nav part */}
+          <div className="settings-area2">
+            <div className="tooltip">
+              <span className="material-symbols-outlined hover" id="refresh">refresh</span>
+              <span className="tooltip-text">Refresh</span>
+            </div>
+            <div className="tooltip">
+              <span className="material-symbols-outlined hover" id="view-agenda">view_agenda</span>
+              <span className="tooltip-text">View List</span>
+            </div>
+            <div className="tooltip">
+              <span className="material-symbols-outlined hover">settings</span>
+              <span className="tooltip-text">Settings</span>
+            </div>
+          </div>
+
+          {/* 4th nav part */}
+          <div className="profile-actions-area2">
+            <div className="tooltip">
+              <span className="material-symbols-outlined hover">apps</span>
+              <span className="tooltip-text">Apps</span>
+            </div>
+            <div className="tooltip">
+              <span className="material-symbols-outlined hover">account_circle</span>
+              <span className="tooltip-text">Accounts</span>
+            </div>
+          </div>
+        </div>
+
     </nav>                
     )
 }

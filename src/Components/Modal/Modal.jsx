@@ -3,7 +3,7 @@ import Form from "../Form/Form.jsx";
 import "./Modal.css";
 
 const Modal = (props) => {
-  const { isModalOpen, selectedNote, toggleModal, editNote, darkMode } = props;
+  const { isModalOpen, selectedNote, toggleModal, editNote, darkMode, deleteNote } = props;
 
   const [hasCursor, setHasCursor] = useState(false);
 
@@ -29,6 +29,7 @@ const Modal = (props) => {
         onMouseOut={handleMouseOutModal}
       >
         <Form
+          deleteNote={deleteNote}
           darkMode={darkMode}
           editNote={editNote}
           selectedNote={selectedNote}

@@ -28,3 +28,13 @@
 .open-modal {
   visibility: visible;
 }
+
+
+
+/* MEDIA QUERIES */
+@media (max-width: 566px) {
+
+  .modal .modal-content {
+    width: 100%;
+}
+}

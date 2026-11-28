@@ -3,11 +3,20 @@ import "./Sidebar.css"
 
 const Sidebar = (props) => {
 
-  const { darkMode } = props
+  const { darkMode, setBigSidebar, bigSidebar } = props
+
+
+  const toggleOnSidebarHandler = () => {
+    setBigSidebar(true)
+  }
+
+  const toggleOffSidebarHandler = () => {
+    setBigSidebar(false)
+  }
 
     return (
         
-        <div className={darkMode ? "sidebar sidebar-dark-mode dark-mode" : "sidebar"}>
+        <div className={darkMode ? "sidebar sidebar-dark-mode dark-mode" : "sidebar"} onMouseEnter={toggleOnSidebarHandler} onMouseLeave={toggleOffSidebarHandler} id={bigSidebar ? "big-sidebar" : ""}>
         <div className="sidebar-item active-item">
           <span className="material-symbols-outlined hover active">
             lightbulb
