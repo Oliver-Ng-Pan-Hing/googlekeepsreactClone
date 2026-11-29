@@ -1,5 +1,5 @@
 import { createId } from "@paralleldrive/cuid2";
-import React, { useState } from "react";
+import { useState } from "react";
 import "./Form.css";
 
 const Form = (props) => {
@@ -8,37 +8,58 @@ const Form = (props) => {
   // console.log(props)
   const [title, setTitle] = useState((edit && selectedNote.title) || "");
   const [text, setText] = useState((edit && selectedNote.text) || "");
+  const [priority, setPriority] = useState((edit && selectedNote.priority) || "");
+  const [validationError, setValidationError] = useState("");
   const [isActiveForm, setIsActiveForm] = useState(edit);
 
   const titleChangeHandler = (event) => setTitle(event.target.value);
   const textChangeHandler = (event) => {
     setText(event.target.value)
+    if (event.target.value.trim()) {
+      setValidationError("");
+    }
     setIsActiveForm(true)
   };
 
   const submitForm = (event) => {
     event.preventDefault();
 
-    if(!edit){    
+    if (!edit && !text.trim()) {
+      setValidationError("Please enter note text");
+      setIsActiveForm(true);
+      return;
+    }
+
+    if (!edit && !priority) {
+      setValidationError("Please select a priority");
+      setIsActiveForm(true);
+      return;
+    }
+
+    if(!edit){
       props.addNote({ 
         id: createId(),
         title,
         text,
+        priority,
       }) 
       
       setIsActiveForm(false);
+      setPriority("");
     
     }else{
       editNote({
         id: selectedNote.id,
         title,
-        text
+        text,
+        priority: priority || selectedNote.priority,
       })
       toggleModal()
     }
 
     setText("");
     setTitle("");
+    setValidationError("");
     
   };
 
@@ -128,7 +149,35 @@ const Form = (props) => {
                   <span className="tooltip-text">Redo</span>
                 </div>
               </div>
-              <button className="close-btn">close</button>
+              <div className="form-close-controls">
+                {!edit && (
+                  <label className="priority-control" aria-label="Set note priority">
+                    <select
+                      aria-label="Priority"
+                      value={priority}
+                      onChange={(event) => {
+                        setPriority(event.target.value);
+                        if (validationError === "Please select a priority") {
+                          setValidationError("");
+                        }
+                      }}
+                    >
+                      <option value="">Priority</option>
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </label>
+                )}
+                <div className="close-control">
+                  {validationError && (
+                    <span className="priority-error" role="alert">
+                      {validationError}
+                    </span>
+                  )}
+                  <button className="close-btn" type="submit">close</button>
+                </div>
+              </div>
             </div>
           ) : (
             <div className="form-actions">

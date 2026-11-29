@@ -2,7 +2,7 @@ import "./Notes.css";
 import Note from "./Note.jsx";
 
 const Notes = (props) => {
-  const { notes, deleteNote, toggleModal, setSelectedNote, darkMode } = props;
+  const { notes, deleteNote, toggleModal, setSelectedNote, darkMode, setIsDraggingNote, setDragPosition, setIsDeleteTargetActive, setHasReachedDeleteTarget } = props;
 
   return (
     <div className={darkMode ? "notes notes-dark-mode" : "notes"}>
@@ -18,6 +18,10 @@ const Notes = (props) => {
             toggleModal={toggleModal}
             setSelectedNote={setSelectedNote}
             darkMode={darkMode}
+            setIsDraggingNote={setIsDraggingNote}
+            setDragPosition={setDragPosition}
+            setIsDeleteTargetActive={setIsDeleteTargetActive}
+            setHasReachedDeleteTarget={setHasReachedDeleteTarget}
           />
         ))
       )}

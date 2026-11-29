@@ -14,6 +14,10 @@ const App = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(JSON.parse(localStorage.getItem("mode-status")) || false)
   const [bigSidebar, setBigSidebar] = useState(false)
+  const [isDraggingNote, setIsDraggingNote] = useState(false)
+  const [dragPosition, setDragPosition] = useState({ x: 0, y: 0, width: 0, height: 0 })
+  const [isDeleteTargetActive, setIsDeleteTargetActive] = useState(false)
+  const [hasReachedDeleteTarget, setHasReachedDeleteTarget] = useState(false)
 
   const addNote = (note) => {
     setNotes((prevNotes) => {
@@ -58,7 +62,18 @@ const App = () => {
     <div className={darkMode ? "app-dark-mode" : ""}>
       
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode}/>
-      <Sidebar bigSidebar={bigSidebar} setBigSidebar={setBigSidebar} darkMode={darkMode}/>
+      <Sidebar
+        bigSidebar={bigSidebar}
+        setBigSidebar={setBigSidebar}
+        darkMode={darkMode}
+        deleteNote={deleteNote}
+        isDraggingNote={isDraggingNote}
+        dragPosition={dragPosition}
+        isDeleteTargetActive={isDeleteTargetActive}
+        setIsDeleteTargetActive={setIsDeleteTargetActive}
+        hasReachedDeleteTarget={hasReachedDeleteTarget}
+        setHasReachedDeleteTarget={setHasReachedDeleteTarget}
+      />
       <Form deleteNote={deleteNote} darkMode={darkMode} addNote={addNote} />
       <Notes
         darkMode={darkMode}
@@ -66,6 +81,10 @@ const App = () => {
         deleteNote={deleteNote}
         toggleModal={toggleModal}
         setSelectedNote={setSelectedNote}
+        setIsDraggingNote={setIsDraggingNote}
+        setDragPosition={setDragPosition}
+        setIsDeleteTargetActive={setIsDeleteTargetActive}
+        setHasReachedDeleteTarget={setHasReachedDeleteTarget}
       />
       {
         isModalOpen && <Modal isModalOpen={isModalOpen} selectedNote={selectedNote} toggleModal={toggleModal} editNote={editNote} darkMode={darkMode} deleteNote={deleteNote}/>

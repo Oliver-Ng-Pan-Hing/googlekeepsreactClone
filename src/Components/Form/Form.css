@@ -110,6 +110,91 @@
   margin-top: 5px;
 }
 
+.form-close-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.priority-control {
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.priority-control select {
+  max-width: 124px;
+  padding: 8px 20px 8px 9px;
+  border: 1px solid #e8eaed;
+  border-radius: 6px;
+  background-color: #f1f3f4;
+  color: #5f6368;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%235f6368'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 3px center;
+}
+
+.priority-control:hover select,
+.priority-control select:focus-visible {
+  border-color: #dadce0;
+  background-color: #e8eaed;
+  outline: none;
+}
+
+.form-dark-mode .priority-control select {
+  border-color: #3c4043;
+  background-color: #2a2c2e;
+  color: white;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E");
+}
+
+.form-dark-mode .priority-control:hover select,
+.form-dark-mode .priority-control select:focus-visible {
+  border-color: #5f6368;
+  background-color: #2a2c2e;
+}
+
+.priority-control select option {
+  color: #202124;
+}
+
+.form-dark-mode .priority-control select option {
+  color: #fff;
+  background-color: #2a2c2e;
+}
+
+.close-control {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.priority-error {
+  position: absolute;
+  right: 4px;
+  bottom: calc(100% + 13px);
+  padding: 5px 8px;
+  border-radius: 5px;
+  background-color: #fce8e6;
+  color: #d93025;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.form-dark-mode .priority-error {
+  background-color: #5f2120;
+  color: #f28b82;
+}
+
 .close-btn {
   background: none;
   border: none;
@@ -155,5 +240,17 @@
     font-size: 1rem;
 }
 
+  .form-close-controls {
+    gap: 6px;
+  }
+
+  .priority-control {
+    font-size: 0.75rem;
+  }
+
+  .priority-control select {
+    max-width: 95px;
+    padding: 7px 22px 7px 7px;
+  }
 
 }

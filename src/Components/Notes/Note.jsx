@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import "./Note.css"
 
 const Note = (props) => {
-  const { toggleModal, note, deleteNote, setSelectedNote, darkMode } = props
+  const { toggleModal, note, deleteNote, setSelectedNote, darkMode, setIsDraggingNote, setDragPosition, setIsDeleteTargetActive, setHasReachedDeleteTarget } = props
   // const [tick, setTick] = useState(false)
   const [isHover, setIsHover] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragOffset = useRef({ x: 0, y: 0 });
 
   const noteClickHandler = () => {
     toggleModal()
@@ -25,11 +27,47 @@ const Note = (props) => {
   return (
     <>
       <div
-        className={darkMode ? "note note-dark-mode" : "note"}
+        className={`note${darkMode ? " note-dark-mode" : ""}${note.priority ? ` note-priority-${note.priority}` : ""}${isDragging ? " note-dragging" : ""}`}
         onMouseOver={mouseOverHandler}
         onMouseOut={mouseOutHandler}
         id={note.id}
         onClick={noteClickHandler}
+        draggable
+        onDragStart={(event) => {
+          const noteBounds = event.currentTarget.getBoundingClientRect();
+          dragOffset.current = {
+            x: event.clientX - noteBounds.left,
+            y: event.clientY - noteBounds.top,
+          };
+          event.dataTransfer.setData("text/plain", String(note.id));
+          event.dataTransfer.effectAllowed = "move";
+          setIsDragging(true);
+          setIsDraggingNote(true);
+          setIsDeleteTargetActive(false);
+          setHasReachedDeleteTarget(false);
+          setDragPosition({
+            x: noteBounds.left,
+            y: noteBounds.top,
+            width: noteBounds.width,
+            height: noteBounds.height,
+          });
+        }}
+        onDrag={(event) => {
+          if (event.clientX || event.clientY) {
+            setDragPosition({
+              x: event.clientX - dragOffset.current.x,
+              y: event.clientY - dragOffset.current.y,
+              width: event.currentTarget.getBoundingClientRect().width,
+              height: event.currentTarget.getBoundingClientRect().height,
+            });
+          }
+        }}
+        onDragEnd={() => {
+          setIsDragging(false);
+          setIsDraggingNote(false);
+          setIsDeleteTargetActive(false);
+          setHasReachedDeleteTarget(false);
+        }}
       >
         {isHover && (
           <span className="material-symbols-outlined check-circle">
