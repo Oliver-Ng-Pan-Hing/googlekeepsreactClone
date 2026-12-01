@@ -48,8 +48,7 @@ const App = () => {
     })
       localStorage.setItem("notes", JSON.stringify(newArray))
       return newArray
-    })
-    
+    })    
   }
 
   const toggleModal = () => {

@@ -5,11 +5,20 @@ import "./Modal.css";
 const Modal = (props) => {
   const { isModalOpen, selectedNote, toggleModal, editNote, darkMode, deleteNote } = props;
 
-  const [hasCursor, setHasCursor] = useState(false);
 
-  const handleCloseModal = () => !hasCursor && toggleModal();
-  const handleMouseOverModal = () => setHasCursor(true);
-  const handleMouseOutModal = () => setHasCursor(false);
+  const handleCloseModal = (event) => {
+  if (event.target === event.currentTarget) {
+    editNote({
+      id: selectedNote.id,
+      title: selectedNote.title,
+      text: selectedNote.text,
+      priority: selectedNote.priority,
+    });
+
+    toggleModal();
+  }
+};
+
 
   return (
     <div
@@ -23,11 +32,7 @@ const Modal = (props) => {
       onClick={handleCloseModal}
     >
       {/* <div className={`modal ${isModalOpen ? "open-modal" : ""}`} onClick={handleCloseModal}> */}
-      <div
-        className="modal-content"
-        onMouseOver={handleMouseOverModal}
-        onMouseOut={handleMouseOutModal}
-      >
+      <div className="modal-content">
         <Form
           deleteNote={deleteNote}
           darkMode={darkMode}
